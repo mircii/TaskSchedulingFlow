@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+option csharp_namespace = "TaskScheduler.Grpc";
+
+service TaskScheduler {
+  rpc CreateTask (TaskRequest) returns (TaskResponse);
+  rpc DeleteTask (TaskIdRequest) returns (TaskResponse);
+  rpc GetAllTasks (Empty) returns (TasksResponse);
+  rpc GetRunningTasks (Empty) returns (TasksResponse);
+}
+
+message TaskRequest {
+  string id = 1;
+  string name = 2;
+}
+
+message TaskIdRequest {
+  string id = 1;
+}
+
+message TaskResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message TasksResponse {
+  repeated TaskModel tasks = 1;
+}
+
+message TaskModel {
+  string id = 1;
+  string name = 2;
+  bool isRunning = 3;
+}
+
+message Empty {}
